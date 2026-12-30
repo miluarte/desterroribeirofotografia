@@ -131,4 +131,8 @@
   .header--scrolled .header__inner {
     height: 60px;
   }
+
+  .header__drawer-actions {
+    gap: var(--spacing-2);
+  }
 }
