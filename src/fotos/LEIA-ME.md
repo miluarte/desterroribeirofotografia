@@ -8,6 +8,8 @@ Coloque o arquivo na pasta do serviço: `gestante`, `newborn`, `infantil` ou `pa
 | `historia-descricao.webp` | Ao lado do texto de abertura. Vertical, 1000 px de largura |
 | `01-descricao.webp`, `02-descricao.webp` | Galeria, na ordem dos números. 1000 px de largura |
 
+Para a galeria da página inicial, coloque os arquivos `01-descricao.webp`, `02-descricao.webp` em `home`. A seção aparece quando houver a primeira foto.
+
 - A descrição do nome vira o texto alternativo da foto. Exemplo: `03-newborn-vaqueiro-sanfona.webp`.
 - Aceita webp, jpg, png e avif. Webp com menos de 300 KB deixa o site mais rápido.
 - Evite nome de cliente no arquivo.
