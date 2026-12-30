@@ -27,7 +27,7 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="testimonials">
+    <section className="testimonials" id="depoimentos">
       <div className="testimonials__heading-wrapper">
         <div className="testimonials__heading" data-revelar>
           <span className="testimonials__label">DEPOIMENTOS</span>

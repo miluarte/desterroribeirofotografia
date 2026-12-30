@@ -1,32 +1,27 @@
+import type { CSSProperties } from "react";
+import { SERVICOS, type Servico } from "../../data/servicos";
+import { fotosDoServico } from "../../lib/fotos";
+import Rabisco from "../Rabisco/Rabisco";
 import "./Services.css";
 
-const SERVICES = [
-  {
-    label: "Gestante",
-    image: "/imagens/servicos/fotografia-gestante-ensaio-dupla-exposicao-ultrassom.webp",
-    alt: "Gestante sentada em cubo branco durante ensaio de maternidade, com imagem de ultrassom projetada acima em efeito de dupla exposição",
-  },
-  {
-    label: "Newborn",
-    image: "",
-    alt: "",
-  },
-  {
-    label: "Infantil",
-    image: "/imagens/servicos/fotografia-primeiro-aniversario-infantil-baloes-decoracao.webp",
-    alt: "Bebê sorridente engatinhando sob faixa Happy Birthday com balões dourados e vermelhos, sessão de primeiro aniversário",
-  },
-];
+/** Sem foto própria no cartão, usa a capa da pasta do serviço. */
+function cartaoDoServico({ slug, cartao }: Servico) {
+  if (cartao.image) return cartao;
+  const { capa } = fotosDoServico(slug);
+  return capa ? { image: capa.src, alt: capa.alt } : cartao;
+}
 
 interface ServiceCardProps {
   label: string;
+  href: string;
+  atraso: number;
   image: string;
   alt: string;
 }
 
-function ServiceCard({ label, image, alt }: ServiceCardProps) {
+function ServiceCard({ label, href, atraso, image, alt }: ServiceCardProps) {
   return (
-    <article className="service-card">
+    <a href={href} className="service-card" data-revelar style={{ "--atraso": `${atraso}ms` } as CSSProperties}>
       {image && (
         <img
           src={image}
@@ -50,7 +45,7 @@ function ServiceCard({ label, image, alt }: ServiceCardProps) {
         />
         <span className="service-card__label">{label}</span>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -58,14 +53,15 @@ export default function Services() {
   return (
     <section className="services" id="servicos">
       <div className="services__container">
-        <div className="services__heading">
+        <div className="services__heading" data-revelar>
           <span className="services__label">PORTFOLIO</span>
           <h2 className="services__title">Histórias que já eternizamos</h2>
+          <Rabisco />
         </div>
 
-        <div className="services__grid">
-          {SERVICES.map((s) => (
-            <ServiceCard key={s.label} label={s.label} image={s.image} alt={s.alt} />
+        <div className="services__grid" id="portfolio">
+          {SERVICOS.map((s, i) => (
+            <ServiceCard key={s.slug} label={s.nome} href={`/${s.slug}/`} atraso={i * 120} {...cartaoDoServico(s)} />
           ))}
         </div>
       </div>

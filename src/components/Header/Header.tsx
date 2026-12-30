@@ -6,8 +6,8 @@ import NavLink from "../NavLink/NavLink";
 import "./Header.css";
 
 const NAV_LINKS = [
-  { label: "SERVIÇOS", href: "#servicos" },
-  { label: "SOBRE", href: "#sobre" },
+  { label: "SERVIÇOS", href: "/#servicos" },
+  { label: "SOBRE", href: "/#sobre" },
 ];
 
 interface HeaderProps {
