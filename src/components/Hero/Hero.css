@@ -16,8 +16,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(13, 17, 22, 0.8) 0%, rgba(13, 17, 22, 0.5) 45%, transparent 80%),
-    linear-gradient(to top, rgba(13, 17, 22, 0.8) 0%, transparent 50%);
+    linear-gradient(to right, rgba(48, 58, 69, 0.72) 0%, rgba(48, 58, 69, 0.4) 45%, transparent 72%),
+    linear-gradient(to top, rgba(48, 58, 69, 0.72) 0%, transparent 40%);
 }
 
 .hero__background-image {
@@ -79,7 +79,7 @@
 
 .hero__title em {
   font-style: normal;
-  color: var(--color-blue-200);
+  color: var(--color-blue-100);
 }
 
 .hero__tagline {
@@ -179,11 +179,7 @@
   }
 
   .hero__background::after {
-    background: linear-gradient(to top, var(--color-blue-950) 38%, rgba(13, 17, 22, 0.72) 52%, transparent 72%);
-  }
-
-  .hero__background {
-    background-color: var(--color-blue-950);
+    background: linear-gradient(to top, var(--color-blue-700) 40%, rgba(69, 84, 99, 0.64) 52%, transparent 68%);
   }
 
   .hero__background-image {

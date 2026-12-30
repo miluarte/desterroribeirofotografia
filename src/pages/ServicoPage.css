@@ -21,8 +21,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(13, 17, 22, 0.6) 0%, transparent 70%),
-    linear-gradient(to top, rgba(13, 17, 22, 0.8) 0%, rgba(13, 17, 22, 0.4) 60%, rgba(13, 17, 22, 0.2) 100%);
+    linear-gradient(to right, rgba(48, 58, 69, 0.64) 0%, transparent 70%),
+    linear-gradient(to top, rgba(48, 58, 69, 0.8) 0%, rgba(48, 58, 69, 0.32) 55%, transparent 80%);
 }
 
 .sv-hero__img {
