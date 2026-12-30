@@ -84,8 +84,8 @@
 
 .hero__tagline {
   max-width: 520px;
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-xl);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   text-wrap: pretty;
 }
 
@@ -193,23 +193,36 @@
   }
 
   .hero__title {
-    font-size: 44px;
-    line-height: 48px;
+    font-size: var(--font-size-7xl);
+    line-height: var(--line-height-7xl);
   }
 
-  .hero__tagline {
-    font-size: var(--font-size-lg);
+  .hero__etiqueta {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-xs);
+  }
+
+  .hero__texto {
+    gap: var(--spacing-4);
+  }
+
+  .hero__titulos {
+    gap: var(--spacing-2);
   }
 
   .hero__indice {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-3) var(--spacing-5);
+    gap: var(--spacing-2);
   }
 
   .hero__indice-link {
     justify-content: center;
     min-height: 44px;
-    padding-top: var(--spacing-3);
+    padding-top: var(--spacing-2);
+  }
+
+  .hero__acoes {
+    width: 100%;
   }
 
   .hero__ver,

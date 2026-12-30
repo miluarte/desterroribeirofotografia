@@ -66,8 +66,8 @@
 }
 
 .sv-hero__chamada {
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-xl);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   max-width: 560px;
 }
 
@@ -116,8 +116,8 @@
 }
 
 .sv-paragrafo {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-lg);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   color: var(--color-blue-700);
   text-wrap: pretty;
 }
@@ -354,17 +354,31 @@
   }
 
   .sv-hero__titulo {
-    font-size: 40px;
-    line-height: 44px;
+    font-size: var(--font-size-7xl);
+    line-height: var(--line-height-7xl);
   }
 
-  .sv-hero__chamada {
-    font-size: var(--font-size-lg);
+  .sv-hero__conteudo > div,
+  .sv-historia__texto > div {
+    width: 100%;
+  }
+
+  .sv-hero__conteudo {
+    gap: var(--spacing-4);
+  }
+
+  .sv-hero__titulos {
+    gap: var(--spacing-2);
+  }
+
+  .sv-hero__etiqueta {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-xs);
   }
 
   .sv-secao {
     padding: var(--spacing-16) var(--spacing-5);
-    gap: var(--spacing-10);
+    gap: var(--spacing-8);
   }
 
   .sv-titulo {
@@ -379,21 +393,65 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .sv-pacotes,
+  .sv-outros {
+    gap: var(--spacing-2);
+  }
+
+  .sv-pacote,
+  .sv-outro {
+    padding: var(--spacing-5);
+  }
+
+  .sv-pacote {
+    gap: var(--spacing-4);
+  }
+
+  .sv-pacote__nome,
+  .sv-outro__nome {
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-2xl);
+  }
+
   .sv-historia,
   .sv-duvidas {
-    gap: var(--spacing-10);
+    gap: var(--spacing-8);
+  }
+
+  .sv-historia__texto {
+    gap: var(--spacing-4);
   }
 
   .sv-galeria {
     columns: 2;
-    column-gap: var(--spacing-3);
+    column-gap: var(--spacing-2);
   }
 
   .sv-galeria .foto {
-    margin-bottom: var(--spacing-3);
+    margin-bottom: var(--spacing-2);
   }
 
   .sv-passos {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-2);
+  }
+
+  .sv-passo {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--spacing-1) var(--spacing-2);
+    padding: var(--spacing-5);
+    border: 1px solid var(--color-blue-600);
+    background-color: var(--color-white);
+  }
+
+  .sv-passo__numero {
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-2xl);
+  }
+
+  .sv-passo .sv-paragrafo {
+    grid-column: 2;
   }
 }

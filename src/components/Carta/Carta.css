@@ -26,9 +26,9 @@
 .carta__texto {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-6);
-  font-size: var(--font-size-xl);
-  line-height: 32px;
+  gap: var(--spacing-4);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
   color: var(--color-blue-700);
   text-wrap: pretty;
 }
@@ -36,17 +36,12 @@
 @media (max-width: 1023px) {
   .carta {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-8);
-    padding: var(--spacing-20) var(--spacing-5);
+    gap: var(--spacing-6);
+    padding: var(--spacing-16) var(--spacing-5);
   }
 
   .carta__titulo {
-    font-size: 40px;
-    line-height: 44px;
-  }
-
-  .carta__texto {
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-lg);
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-4xl);
   }
 }

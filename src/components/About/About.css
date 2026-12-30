@@ -124,7 +124,7 @@
   font-family: var(--font-family-sans);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-normal);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--line-height-normal);
   color: var(--fg-default);
   text-align: left;
 }
@@ -137,19 +137,24 @@
 
   .about__container {
     grid-template-columns: 1fr;
+    gap: var(--spacing-2);
   }
 
   .about__collage {
-    height: 360px;
+    height: 320px;
   }
 
   .about__card {
     height: auto;
-    padding: var(--spacing-8);
+    padding: var(--spacing-5);
   }
 
   .about__title {
     font-size: var(--font-size-4xl);
     line-height: var(--line-height-4xl);
+  }
+
+  .about__card-body {
+    gap: var(--spacing-6);
   }
 }

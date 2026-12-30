@@ -54,12 +54,12 @@
   .whatsapp-button {
     right: var(--spacing-4);
     bottom: var(--spacing-4);
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
   }
 
   .whatsapp-button__icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
 }

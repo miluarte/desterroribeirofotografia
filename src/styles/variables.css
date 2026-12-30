@@ -153,3 +153,24 @@
   --fg-muted: var(--color-blue-400);
   --fg-white: var(--color-white);
 }
+
+/* ---- Escala do celular ----
+   topo 36, título de seção 28, nome de item 20, texto 16, apoio 14, etiqueta 12 */
+@media (max-width: 1023px) {
+  :root {
+    --font-size-7xl: 36px;
+    --line-height-7xl: 40px;
+    --font-size-6xl: 32px;
+    --line-height-6xl: 36px;
+    --font-size-4xl: 28px;
+    --line-height-4xl: 32px;
+    --font-size-3xl: 20px;
+    --line-height-3xl: 28px;
+    --font-size-2xl: 20px;
+    --line-height-2xl: 28px;
+    --font-size-xl: 16px;
+    --line-height-xl: 24px;
+    --font-size-lg: 16px;
+    --line-height-lg: 24px;
+  }
+}
