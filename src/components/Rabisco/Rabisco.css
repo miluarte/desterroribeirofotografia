@@ -1,0 +1,17 @@
+.rabisco {
+  display: block;
+  flex-shrink: 0;
+  color: var(--color-blue-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rabisco path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.4s var(--ease-suave) 0.4s;
+  }
+
+  [data-visivel] .rabisco path {
+    stroke-dashoffset: 0;
+  }
+}

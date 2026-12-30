@@ -5,8 +5,8 @@ const REPEAT = 8;
 function Item() {
   return (
     <span className="announcement-bar__item">
-      AGENDA DE AGOSTO ABERTA:&nbsp;
-      <strong>ÚLTIMAS VAGAS</strong>
+      AGENDA 2027 ABERTA:&nbsp;
+      <strong>RESERVE A SUA DATA</strong>
       <span className="announcement-bar__sep" aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span>
     </span>
   );
@@ -14,7 +14,7 @@ function Item() {
 
 export default function AnnouncementBar() {
   return (
-    <div className="announcement-bar" aria-label="AGENDA DE AGOSTO ABERTA: ÚLTIMAS VAGAS">
+    <div className="announcement-bar" aria-label="AGENDA 2027 ABERTA: RESERVE A SUA DATA">
       <div className="announcement-bar__track" aria-hidden="true">
         {Array.from({ length: REPEAT }).map((_, i) => (
           <Item key={i} />

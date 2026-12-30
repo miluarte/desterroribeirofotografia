@@ -1,28 +1,29 @@
 import { InstagramLogo, WhatsappLogo } from "@phosphor-icons/react";
+import { DEPOIMENTOS } from "../../data/home";
+import { SERVICOS } from "../../data/servicos";
+import { linkWhatsApp } from "../../lib/whatsapp";
 import SocialIcon from "../SocialIcon/SocialIcon";
 import "./Footer.css";
 
-const ENSAIOS_LINKS = [
-  { label: "Ensaio Gestante", href: "#servicos" },
-  { label: "Ensaio Newborn", href: "#servicos" },
-  { label: "Ensaio Infantil", href: "#servicos" },
-  { label: "Jornada Completa", href: "#servicos" },
-];
+const ENSAIOS_LINKS = SERVICOS.map((s) => ({
+  label: s.slug === "parto" ? "Fotografia de Parto" : `Ensaio ${s.nome}`,
+  href: `/${s.slug}/`,
+}));
 
 const NAVEGACAO_LINKS = [
-  { label: "Portfólio", href: "#portfolio" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Sobre a Fotógrafa", href: "#sobre" },
-  { label: "Dúvidas frequentes", href: "#faq" },
-  { label: "Agendar ensaio", href: "#contato" },
+  { label: "Portfólio", href: "/#portfolio" },
+  ...(DEPOIMENTOS.length > 0 ? [{ label: "Depoimentos", href: "/#depoimentos" }] : []),
+  { label: "Sobre a Fotógrafa", href: "/#sobre" },
+  { label: "Dúvidas frequentes", href: "/newborn/#duvidas" },
+  { label: "Agendar ensaio", href: linkWhatsApp() },
 ];
 
 const CONTATO_LINKS = [
-  { label: "Portfólio", href: "#portfolio" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Sobre a Fotógrafa", href: "#sobre" },
-  { label: "Dúvidas frequentes", href: "#faq" },
-  { label: "Agendar ensaio", href: "#contato" },
+  { label: "Portfólio", href: "/#portfolio" },
+  ...(DEPOIMENTOS.length > 0 ? [{ label: "Depoimentos", href: "/#depoimentos" }] : []),
+  { label: "Sobre a Fotógrafa", href: "/#sobre" },
+  { label: "Dúvidas frequentes", href: "/newborn/#duvidas" },
+  { label: "Agendar ensaio", href: linkWhatsApp() },
 ];
 
 interface FooterMenuProps {
@@ -66,12 +67,12 @@ export default function Footer() {
             <div className="footer__social">
               <SocialIcon
                 icon={<InstagramLogo size={28} weight="regular" />}
-                href="https://www.instagram.com/desterroribeiro"
+                href="https://www.instagram.com/desterroribeiro/"
                 label="Instagram"
               />
               <SocialIcon
                 icon={<WhatsappLogo size={28} weight="regular" />}
-                href="https://wa.me/5586994799945"
+                href={linkWhatsApp()}
                 label="WhatsApp"
               />
             </div>

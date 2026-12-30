@@ -20,8 +20,46 @@
   opacity: 0.9;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--color-whatsapp);
+    z-index: -1;
+    animation: whatsapp-onda 3s ease-out infinite;
+  }
+
+  @keyframes whatsapp-onda {
+    from {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    60%,
+    to {
+      opacity: 0;
+      transform: scale(1.4);
+    }
+  }
+}
+
 .whatsapp-button__icon {
   width: 60px;
   height: 60px;
   display: block;
+}
+
+@media (max-width: 1023px) {
+  .whatsapp-button {
+    right: var(--spacing-4);
+    bottom: var(--spacing-4);
+    width: 64px;
+    height: 64px;
+  }
+
+  .whatsapp-button__icon {
+    width: 48px;
+    height: 48px;
+  }
 }

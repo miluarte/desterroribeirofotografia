@@ -1,33 +1,31 @@
+import { ArrowRight } from "@phosphor-icons/react";
+import type { CSSProperties } from "react";
+import { HOME } from "../../data/home";
+import { SERVICOS, type Servico } from "../../data/servicos";
+import { fotosDoServico } from "../../lib/fotos";
+import Rabisco from "../Rabisco/Rabisco";
 import "./Services.css";
 
-const SERVICES = [
-  {
-    label: "Gestante",
-    image: "/imagens/servicos/fotografia-gestante-ensaio-dupla-exposicao-ultrassom.webp",
-    alt: "Gestante sentada em cubo branco durante ensaio de maternidade, com imagem de ultrassom projetada acima em efeito de dupla exposição",
-  },
-  {
-    label: "Newborn",
-    image: "",
-    alt: "",
-  },
-  {
-    label: "Infantil",
-    image: "/imagens/servicos/fotografia-primeiro-aniversario-infantil-baloes-decoracao.webp",
-    alt: "Bebê sorridente engatinhando sob faixa Happy Birthday com balões dourados e vermelhos, sessão de primeiro aniversário",
-  },
-];
+/** Sem foto própria no cartão, usa a capa da pasta do serviço. */
+function cartaoDoServico({ slug, cartao }: Servico) {
+  if (cartao.image) return cartao;
+  const { capa } = fotosDoServico(slug);
+  return capa ? { image: capa.src, alt: capa.alt } : cartao;
+}
 
 interface ServiceCardProps {
   label: string;
+  convite: string;
+  href: string;
+  atraso: number;
   image: string;
   alt: string;
 }
 
-function ServiceCard({ label, image, alt }: ServiceCardProps) {
+function ServiceCard({ label, convite, href, atraso, image, alt }: ServiceCardProps) {
   return (
-    <article className="service-card">
-      {image && (
+    <a href={href} className="service-card" data-revelar style={{ "--atraso": `${atraso}ms` } as CSSProperties}>
+      {image ? (
         <img
           src={image}
           alt={alt}
@@ -37,20 +35,19 @@ function ServiceCard({ label, image, alt }: ServiceCardProps) {
           decoding="async"
           className="service-card__image"
         />
+      ) : (
+        <img src="/logo/monograma.svg" alt="" className="service-card__marca" />
       )}
       <div className="service-card__overlay" />
       <div className="service-card__content">
-        <img
-          src="/logo/monograma.svg"
-          alt=""
-          aria-hidden="true"
-          className="service-card__monogram"
-          width={58}
-          height={59}
-        />
-        <span className="service-card__label">{label}</span>
+        <h3 className="service-card__label">{label}</h3>
+        <p className="service-card__convite">{convite}</p>
+        <span className="service-card__ver">
+          Ver o ensaio
+          <ArrowRight size={20} weight="regular" aria-hidden="true" />
+        </span>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -58,14 +55,15 @@ export default function Services() {
   return (
     <section className="services" id="servicos">
       <div className="services__container">
-        <div className="services__heading">
-          <span className="services__label">PORTFOLIO</span>
-          <h2 className="services__title">Histórias que já eternizamos</h2>
+        <div className="services__heading" data-revelar>
+          <h2 className="services__title">{HOME.ensaios.titulo}</h2>
+          <Rabisco />
+          <p className="services__texto">{HOME.ensaios.texto}</p>
         </div>
 
-        <div className="services__grid">
-          {SERVICES.map((s) => (
-            <ServiceCard key={s.label} label={s.label} image={s.image} alt={s.alt} />
+        <div className="services__grid" id="portfolio">
+          {SERVICOS.map((s, i) => (
+            <ServiceCard key={s.slug} label={s.nome} convite={s.convite} href={`/${s.slug}/`} atraso={i * 120} {...cartaoDoServico(s)} />
           ))}
         </div>
       </div>

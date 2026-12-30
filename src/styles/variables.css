@@ -130,9 +130,9 @@
   --letter-spacing-wide: 0.4px;
   --letter-spacing-wider: 0.8px;
   --letter-spacing-widest: 1.6px;
-  --font-family-sans: "DM Sans";
+  --font-family-sans: "DM Sans", sans-serif;
   --font-family-mono: "Roboto Mono";
-  --font-family-serif: "Cormorant Garamond";
+  --font-family-display: "Fuzzy Bubbles", cursive;
 
   /* ---- WhatsApp ---- */
   --color-whatsapp: #76b176;

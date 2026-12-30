@@ -1,33 +1,34 @@
+import { ArrowDown, WhatsappLogo } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
+import { HOME } from "../../data/home";
+import { SERVICOS } from "../../data/servicos";
+import { linkWhatsApp } from "../../lib/whatsapp";
+import Button from "../Button/Button";
 import "./Hero.css";
 
 const AUTOPLAY_INTERVAL_MS = 6000;
 
-function ScrollArrow() {
-  return (
-    <svg
-      width="6"
-      height="23"
-      viewBox="0 0 6 23"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <line x1="3" y1="0" x2="3" y2="20" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-      <polyline points="0,17 3,22 6,17" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const SLIDES = [
+  {
+    src: "/imagens/heroSection/fotografia-newborn-bebe-ursinho-azul.webp",
+    alt: "Recém-nascido dormindo abraçado a um ursinho azul, sessão newborn",
+  },
+  {
+    src: "/imagens/heroSection/fotografia-aniversario-um-aninho-tema-safari.webp",
+    alt: "Bebê de um ano sentado em cavalinho de madeira, com decoração safari e balões azuis",
+  },
+];
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { etiqueta, titulo, destaque, chamada, botao } = HOME.topo;
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
     const timer = setInterval(() => {
-      setActiveIndex((current) => (current + 1) % 3);
+      setActiveIndex((current) => (current + 1) % SLIDES.length);
     }, AUTOPLAY_INTERVAL_MS);
 
     return () => clearInterval(timer);
@@ -35,58 +36,53 @@ export default function Hero() {
 
   return (
     <section className="hero">
-      <div className="hero__background" aria-label="Fotografias de sessões newborn, gestante e aniversário infantil">
-        <img
-          src="/imagens/heroSection/fotografia-newborn-bebe-ursinho-azul.webp"
-          alt="Recém-nascido sorrindo dormindo abraçado a um ursinho azul, sessão newborn"
-          width={1920}
-          height={1277}
-          fetchPriority="high"
-          decoding="async"
-          className={`hero__background-image ${activeIndex === 0 ? "is-active" : ""}`}
-        />
-        <img
-          src="/imagens/heroSection/fotografia-aniversario-um-aninho-tema-safari.webp"
-          alt="Bebê de um ano vestido de macacão bege sentado em cavalinho de madeira, decoração tema safari azul para festa de aniversário"
-          width={1920}
-          height={1277}
-          fetchPriority="low"
-          decoding="async"
-          className={`hero__background-image ${activeIndex === 1 ? "is-active" : ""}`}
-        />
-        <img
-          src="/imagens/heroSection/fotografia-gestante-detalhe-barriga-terco-vestido-amarelo.webp"
-          alt="Detalhe da barriga de gestante com terço entrelaçado nos dedos, vestido amarelo, ensaio de gestante"
-          width={1920}
-          height={1278}
-          fetchPriority="low"
-          decoding="async"
-          className={`hero__background-image ${activeIndex === 2 ? "is-active" : ""}`}
-        />
-      </div>
-      <div className="hero__content">
-        <div className="hero__brand-block">
+      <div className="hero__background">
+        {SLIDES.map((slide, i) => (
           <img
-            src="/logo/monograma.svg"
-            alt="Desterro Ribeiro Fotografia"
-            className="hero__monogram"
-            width={58}
-            height={59}
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            width={1920}
+            height={1277}
+            fetchPriority={i === 0 ? "high" : "low"}
+            decoding="async"
+            className={`hero__background-image ${activeIndex === i ? "is-active" : ""}`}
           />
-          <div className="hero__text-block">
-            <h1 className="hero__title">
-              FOTOGRAFIA NEWBORN,<br />
-              GESTANTE E INFANTIL<br />
-              EM TERESINA E REGIÃO
-            </h1>
-            <p className="hero__tagline">com delicadeza, para guardar para sempre</p>
+        ))}
+      </div>
+
+      <div className="hero__content">
+        <div className="hero__texto">
+          <h1 className="hero__titulos">
+            <span className="hero__etiqueta entrada">{etiqueta}</span>
+            <span className="hero__title entrada">
+              {titulo} <em>{destaque}</em>
+            </span>
+          </h1>
+          <p className="hero__tagline entrada">{chamada}</p>
+          <div className="hero__acoes entrada">
+            <Button
+              label={botao}
+              variant="light"
+              size="large"
+              href={linkWhatsApp()}
+              icon={<WhatsappLogo size={20} weight="regular" aria-hidden="true" />}
+            />
+            <a href="#servicos" className="hero__ver">
+              Ver os ensaios
+              <ArrowDown size={20} weight="regular" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        <a href="#servicos" className="hero__scroll-indicator">
-          <span className="hero__scroll-label">CONHEÇA OS SERVIÇOS</span>
-          <ScrollArrow />
-        </a>
+        <nav className="hero__indice entrada" aria-label="Ensaios">
+          {SERVICOS.map((s) => (
+            <a key={s.slug} href={`/${s.slug}/`} className="hero__indice-link">
+              <span className="hero__indice-nome">{s.nome}</span>
+              <span className="hero__indice-convite">{s.convite}</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

@@ -6,8 +6,16 @@ export default function About() {
       <div className="about__container">
 
         {/* Left — image collage */}
-        <div className="about__collage">
-          <div className="about__img about__img--small" />
+        <div className="about__collage" data-revelar>
+          <img
+            src="/imagens/servicos/fotografia-primeiro-aniversario-infantil-baloes-decoracao.webp"
+            alt="Bebê sorridente engatinhando sob faixa de aniversário, sessão de primeiro aninho"
+            width={443}
+            height={554}
+            loading="lazy"
+            decoding="async"
+            className="about__img about__img--small"
+          />
           <img
             src="/imagens/fotografa/fotografa-desterro-ribeiro-retrato-camera.webp"
             alt="Desterro Ribeiro segurando câmera fotográfica e sorrindo"
@@ -21,7 +29,7 @@ export default function About() {
         </div>
 
         {/* Right — content card */}
-        <div className="about__card">
+        <div className="about__card" data-revelar>
           <div className="about__card-body">
 
             <div className="about__heading">
@@ -34,7 +42,7 @@ export default function About() {
                 Há mais de 10 anos me especializei em capturar os momentos mais sagrados da vida, a emoção de uma barriga cheia de vida, o cheirinho indescritível de um recém-nascido, o abraço bagunçado de uma família feliz.
               </p>
               <p className="about__text">
-                Em Teresina que construo minha história. Acredito que toda família merece ter memórias bonitas, cuidadas e emocionais, independente do estilo ou cenário. Meu trabalho é ser invisível o suficiente para que vocês se sintam em casa, e presente o suficiente para não perder nenhum momento.
+                Em Teresina que construo minha história. Acredito que toda família merece ter memórias bonitas, cuidadas e emocionais, independente do estilo ou cenário. Meu trabalho é deixar vocês à vontade, como se estivessem em casa, e guardar cada momento com carinho.
               </p>
             </div>
 
