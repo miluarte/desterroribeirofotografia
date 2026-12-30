@@ -152,8 +152,8 @@ export const SERVICOS: Servico[] = [
     slug: "infantil",
     nome: "Infantil",
     cartao: {
-      image: "/imagens/servicos/fotografia-primeiro-aniversario-infantil-baloes-decoracao.webp",
-      alt: "Bebê sorridente engatinhando sob faixa Happy Birthday com balões dourados e vermelhos, sessão de primeiro aniversário",
+      image: "/imagens/heroSection/fotografia-aniversario-um-aninho-tema-safari.webp",
+      alt: "Bebê de um ano sentado em cavalinho de madeira, com decoração safari e balões azuis",
     },
     convite: "A gargalhada, os passinhos e o bolo",
     etiqueta: "Ensaio infantil em Teresina",
