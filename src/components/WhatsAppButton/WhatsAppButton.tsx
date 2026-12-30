@@ -1,3 +1,4 @@
+import { linkWhatsApp } from "../../lib/whatsapp";
 import "./WhatsAppButton.css";
 
 interface WhatsAppButtonProps {
@@ -5,7 +6,7 @@ interface WhatsAppButtonProps {
 }
 
 export default function WhatsAppButton({
-  href = "https://wa.me/5586994799945",
+  href = linkWhatsApp(),
 }: WhatsAppButtonProps) {
   return (
     <a

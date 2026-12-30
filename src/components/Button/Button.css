@@ -49,6 +49,24 @@
   background-color: var(--color-white-alpha-12);
 }
 
+/* ---- Light ---- */
+.btn--light {
+  background-color: var(--bg-default);
+  color: var(--color-blue-800);
+}
+
+.btn--light:hover:not(:disabled) {
+  background-color: var(--color-white);
+}
+
+/* ---- Large ---- */
+.btn--large {
+  height: auto;
+  min-height: 52px;
+  padding: var(--spacing-3) var(--spacing-6);
+  white-space: normal;
+}
+
 /* ---- Disabled ---- */
 .btn--disabled,
 .btn:disabled {

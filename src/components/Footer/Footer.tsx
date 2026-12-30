@@ -1,4 +1,5 @@
 import { InstagramLogo, WhatsappLogo } from "@phosphor-icons/react";
+import { linkWhatsApp } from "../../lib/whatsapp";
 import SocialIcon from "../SocialIcon/SocialIcon";
 import "./Footer.css";
 
@@ -66,12 +67,12 @@ export default function Footer() {
             <div className="footer__social">
               <SocialIcon
                 icon={<InstagramLogo size={28} weight="regular" />}
-                href="https://www.instagram.com/desterroribeiro"
+                href="https://www.instagram.com/desterroribeiro/"
                 label="Instagram"
               />
               <SocialIcon
                 icon={<WhatsappLogo size={28} weight="regular" />}
-                href="https://wa.me/5586994799945"
+                href={linkWhatsApp()}
                 label="WhatsApp"
               />
             </div>

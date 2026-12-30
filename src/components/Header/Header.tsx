@@ -1,5 +1,6 @@
 import { User, X } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
+import { linkWhatsApp } from "../../lib/whatsapp";
 import Button from "../Button/Button";
 import NavLink from "../NavLink/NavLink";
 import "./Header.css";
@@ -9,7 +10,11 @@ const NAV_LINKS = [
   { label: "SOBRE", href: "#sobre" },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  linkAgendar?: string;
+}
+
+export default function Header({ linkAgendar = linkWhatsApp() }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,7 +46,7 @@ export default function Header() {
               variant="outline"
               icon={<User size={18} weight="regular" aria-hidden="true" />}
             />
-            <Button label="Agendar ensaio" variant="filled" href="https://wa.me/5586994799945" />
+            <Button label="Agendar ensaio" variant="filled" href={linkAgendar} />
           </div>
         </div>
 
@@ -74,12 +79,7 @@ export default function Header() {
               icon={<User size={18} weight="regular" aria-hidden="true" />}
               onClick={closeMenu}
             />
-            <Button
-              label="Agendar ensaio"
-              variant="filled"
-              href="https://wa.me/5586994799945"
-              onClick={closeMenu}
-            />
+            <Button label="Agendar ensaio" variant="filled" href={linkAgendar} onClick={closeMenu} />
           </div>
         </div>
       )}
