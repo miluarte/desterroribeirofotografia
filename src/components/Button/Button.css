@@ -98,3 +98,14 @@
 .btn svg {
   flex-shrink: 0;
 }
+
+/* ---- No celular, preenche a largura do conteúdo ---- */
+@media (max-width: 767px) {
+  .btn {
+    width: 100%;
+  }
+
+  .btn--large {
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+}
