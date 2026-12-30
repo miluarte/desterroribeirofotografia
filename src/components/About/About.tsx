@@ -7,7 +7,15 @@ export default function About() {
 
         {/* Left — image collage */}
         <div className="about__collage" data-revelar>
-          <div className="about__img about__img--small" />
+          <img
+            src="/imagens/servicos/fotografia-primeiro-aniversario-infantil-baloes-decoracao.webp"
+            alt="Bebê sorridente engatinhando sob faixa de aniversário, sessão de primeiro aninho"
+            width={443}
+            height={554}
+            loading="lazy"
+            decoding="async"
+            className="about__img about__img--small"
+          />
           <img
             src="/imagens/fotografa/fotografa-desterro-ribeiro-retrato-camera.webp"
             alt="Desterro Ribeiro segurando câmera fotográfica e sorrindo"
