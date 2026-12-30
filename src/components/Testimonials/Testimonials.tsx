@@ -1,31 +1,13 @@
+import { DEPOIMENTOS } from "../../data/home";
 import Rabisco from "../Rabisco/Rabisco";
 import TestimonialCard from "../TestimonialCard/TestimonialCard";
 import "./Testimonials.css";
 
-const TESTIMONIALS = [
-  {
-    quote: "Os primeiros dias das fotos, sem exagero, foram os mais tranquilos da minha rotina de mãe de primeira viagem. As fotos ficaram exatamente como eu queria guardar esse tempo: instintivas, com o corpo dele, do jeitinho que era mesmo.",
-    name: "[MODELO — aguardando depoimento real]",
-    role: "Substituir após autorização da cliente",
-  },
-  {
-    quote: "Os primeiros dias das fotos, sem exagero, foram os mais tranquilos da minha rotina de mãe de primeira viagem. As fotos ficaram exatamente como eu queria guardar esse tempo: instintivas, com o corpo dele, do jeitinho que era mesmo.",
-    name: "[MODELO — aguardando depoimento real]",
-    role: "Substituir após autorização da cliente",
-  },
-  {
-    quote: "Os primeiros dias das fotos, sem exagero, foram os mais tranquilos da minha rotina de mãe de primeira viagem. As fotos ficaram exatamente como eu queria guardar esse tempo: instintivas, com o corpo dele, do jeitinho que era mesmo.",
-    name: "[MODELO — aguardando depoimento real]",
-    role: "Substituir após autorização da cliente",
-  },
-  {
-    quote: "Os primeiros dias das fotos, sem exagero, foram os mais tranquilos da minha rotina de mãe de primeira viagem. As fotos ficaram exatamente como eu queria guardar esse tempo: instintivas, com o corpo dele, do jeitinho que era mesmo.",
-    name: "[MODELO — aguardando depoimento real]",
-    role: "Substituir após autorização da cliente",
-  },
-];
 
+/** Aparece quando houver depoimento real em src/data/home.ts. */
 export default function Testimonials() {
+  if (DEPOIMENTOS.length === 0) return null;
+
   return (
     <section className="testimonials" id="depoimentos">
       <div className="testimonials__heading-wrapper">
@@ -38,7 +20,7 @@ export default function Testimonials() {
 
       <div className="testimonials__carousel" aria-label="Depoimentos de clientes">
         <div className="testimonials__track">
-          {[...TESTIMONIALS, ...TESTIMONIALS].map((t, i) => (
+          {[...DEPOIMENTOS, ...DEPOIMENTOS].map((t, i) => (
             <TestimonialCard
               key={i}
               quote={t.quote}

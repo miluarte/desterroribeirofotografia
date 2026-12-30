@@ -1,4 +1,5 @@
 import { InstagramLogo, WhatsappLogo } from "@phosphor-icons/react";
+import { DEPOIMENTOS } from "../../data/home";
 import { SERVICOS } from "../../data/servicos";
 import { linkWhatsApp } from "../../lib/whatsapp";
 import SocialIcon from "../SocialIcon/SocialIcon";
@@ -11,7 +12,7 @@ const ENSAIOS_LINKS = SERVICOS.map((s) => ({
 
 const NAVEGACAO_LINKS = [
   { label: "Portfólio", href: "/#portfolio" },
-  { label: "Depoimentos", href: "/#depoimentos" },
+  ...(DEPOIMENTOS.length > 0 ? [{ label: "Depoimentos", href: "/#depoimentos" }] : []),
   { label: "Sobre a Fotógrafa", href: "/#sobre" },
   { label: "Dúvidas frequentes", href: "/newborn/#duvidas" },
   { label: "Agendar ensaio", href: linkWhatsApp() },
@@ -19,7 +20,7 @@ const NAVEGACAO_LINKS = [
 
 const CONTATO_LINKS = [
   { label: "Portfólio", href: "/#portfolio" },
-  { label: "Depoimentos", href: "/#depoimentos" },
+  ...(DEPOIMENTOS.length > 0 ? [{ label: "Depoimentos", href: "/#depoimentos" }] : []),
   { label: "Sobre a Fotógrafa", href: "/#sobre" },
   { label: "Dúvidas frequentes", href: "/newborn/#duvidas" },
   { label: "Agendar ensaio", href: linkWhatsApp() },
