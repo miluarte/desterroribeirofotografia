@@ -43,8 +43,8 @@ export const HOME = {
         texto: "O newborn acontece na sua casa, no lugar que ele já conhece pelo cheiro e pela voz.",
       },
       {
-        titulo: "Com a sua permissão",
-        texto: "As fotos são da sua família. Só publico alguma com a sua autorização por escrito.",
+        titulo: "Para a vida toda",
+        texto: "Cada foto é editada com carinho, pronta para a parede, o álbum e a caixinha de lembranças.",
       },
     ],
   },

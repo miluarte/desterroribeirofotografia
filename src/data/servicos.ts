@@ -87,7 +87,6 @@ export const SERVICOS: Servico[] = [
       { pergunta: "Qual é a melhor fase para fotografar?", resposta: "Entre a 28ª e a 34ª semana a barriga costuma estar bem redondinha e você ainda se movimenta com conforto. Me chama um pouco antes para garantir a data." },
       { pergunta: "Tenho vergonha de posar. Como faço?", resposta: "Fica tranquila, eu mostro cada posição e vou conversando com você. Em poucos minutos o corpo solta e o sorriso aparece." },
       { pergunta: "Meu filho mais velho pode participar?", resposta: "Pode e vai ser lindo. O abraço dele na barriga costuma ser a foto que mais emociona a família." },
-      { pergunta: "As fotos vão para o Instagram?", resposta: "Só com a sua autorização por escrito. Você escolhe quais podem aparecer." },
     ],
     final: {
       titulo: "Me conta: de quantas semanas você está?",
@@ -141,7 +140,6 @@ export const SERVICOS: Servico[] = [
       { pergunta: "Com quantos dias o bebê faz o ensaio?", resposta: "As duas primeiras semanas são uma delícia para as fotos enroladinhas, com o bebê bem sonolento. Ele já passou disso? Me chama, eu adapto o ensaio para a fase dele." },
       { pergunta: "E se ele chorar ou ficar acordado?", resposta: "A gente espera, embala e recomeça. Foto de olhinho aberto também é linda." },
       { pergunta: "Como vocês cuidam da segurança?", resposta: "O bebê fica apoiado o tempo todo, com uma pessoa ao lado dele, em ambiente aquecido. As roupinhas são higienizadas antes de cada ensaio." },
-      { pergunta: "As fotos vão para o Instagram?", resposta: "Só com a autorização por escrito da família. Você escolhe quais podem aparecer." },
     ],
     final: {
       titulo: "Para quando é o seu bebê?",
@@ -194,7 +192,6 @@ export const SERVICOS: Servico[] = [
       { pergunta: "E se ele ficar tímido ou chorar?", resposta: "Eu espero o tempo dele. Um colinho, uma música e logo ele começa a brincar." },
       { pergunta: "Posso participar das fotos?", resposta: "Pode, e eu incentivo. Seu filho vai adorar ver você ali com ele." },
       { pergunta: "Como funciona o smash the cake?", resposta: "O bebê ganha um bolo só dele e faz a festa. Me avisa antes sobre alergias e restrições para a gente escolher o bolo com segurança." },
-      { pergunta: "As fotos vão para o Instagram?", resposta: "Só com a autorização por escrito da família. Você escolhe quais podem aparecer." },
     ],
     final: {
       titulo: "Qual fase vocês estão vivendo?",
@@ -241,8 +238,8 @@ export const SERVICOS: Servico[] = [
     depoimentos: [],
     duvidas: [
       { pergunta: "Quando devo reservar?", resposta: "O ideal é conversar até a 32ª semana. Assim dá tempo de falar com a maternidade e deixar tudo combinado." },
-      { pergunta: "Você fotografa em qualquer maternidade?", resposta: "Depende da autorização de cada uma. Eu confirmo as regras e a taxa da sua maternidade antes de fecharmos." },
-      { pergunta: "O que vai aparecer nas fotos?", resposta: "Só o que você autorizar. A gente combina cada detalhe antes, por escrito." },
+      { pergunta: "Você fotografa em qualquer maternidade?", resposta: "Cada maternidade tem as suas regras. Eu confirmo tudo com a sua, inclusive a taxa, antes de fecharmos." },
+      { pergunta: "O que vai aparecer nas fotos?", resposta: "Só o que deixar você à vontade. A gente conversa sobre cada detalhe antes." },
       { pergunta: "Fotografa cesárea também?", resposta: "Sim, com o mesmo carinho. Com a data marcada, fica ainda mais fácil planejar." },
     ],
     final: {
