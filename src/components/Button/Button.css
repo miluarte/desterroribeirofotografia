@@ -75,6 +75,25 @@
   pointer-events: none;
 }
 
+/* ---- Movimento ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.3s var(--ease-suave);
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .btn svg {
+    transition: transform 0.3s var(--ease-suave);
+  }
+
+  .btn:hover svg {
+    transform: scale(1.12);
+  }
+}
+
 /* ---- Icon ---- */
 .btn svg {
   flex-shrink: 0;

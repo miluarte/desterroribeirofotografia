@@ -1,3 +1,4 @@
+import Rabisco from "../Rabisco/Rabisco";
 import TestimonialCard from "../TestimonialCard/TestimonialCard";
 import "./Testimonials.css";
 
@@ -28,9 +29,10 @@ export default function Testimonials() {
   return (
     <section className="testimonials">
       <div className="testimonials__heading-wrapper">
-        <div className="testimonials__heading">
+        <div className="testimonials__heading" data-revelar>
           <span className="testimonials__label">DEPOIMENTOS</span>
           <h2 className="testimonials__title">O que as mamães dizem</h2>
+          <Rabisco />
         </div>
       </div>
 

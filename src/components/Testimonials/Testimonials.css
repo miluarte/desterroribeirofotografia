@@ -88,3 +88,9 @@
     width: 300px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__track {
+    animation: none;
+  }
+}

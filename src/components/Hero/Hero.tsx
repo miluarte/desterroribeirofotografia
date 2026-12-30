@@ -69,17 +69,17 @@ export default function Hero() {
           <img
             src="/logo/monograma.svg"
             alt="Desterro Ribeiro Fotografia"
-            className="hero__monogram"
+            className="hero__monogram entrada"
             width={58}
             height={59}
           />
           <div className="hero__text-block">
-            <h1 className="hero__title">
+            <h1 className="hero__title entrada">
               Fotografia newborn,<br />
               gestante e infantil<br />
               em Teresina e região
             </h1>
-            <p className="hero__tagline">com delicadeza, para guardar para sempre</p>
+            <p className="hero__tagline entrada">com delicadeza, para guardar para sempre</p>
           </div>
         </div>
 

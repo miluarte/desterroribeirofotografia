@@ -21,7 +21,7 @@ export default function CTA({
 }: CTAProps) {
   return (
     <section className="cta" id="contato" style={{ "--cta-imagem": `url("${imagem}")` } as CSSProperties}>
-      <div className="cta__container">
+      <div className="cta__container" data-revelar>
         <div className="cta__content">
           <h2 className="cta__title">{titulo}</h2>
           <p className="cta__text">{texto}</p>

@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Movimento
+   Tudo fica dentro de "no-preference": quem pede menos movimento no aparelho
+   vê o site parado e completo.
+   ========================================================================== */
+
+:root {
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Texto e cartões sobem de leve ao entrar na tela */
+  [data-revelar] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s var(--ease-suave) var(--atraso, 0ms),
+      transform 0.8s var(--ease-suave) var(--atraso, 0ms);
+  }
+
+  /* Fotos abrem como uma cortina. O corte fica no filho: um elemento todo
+     cortado nunca é visto pelo IntersectionObserver. */
+  [data-revelar="foto"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-revelar="foto"] > * {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 1.2s var(--ease-suave) var(--atraso, 0ms),
+      transform 1.2s var(--ease-suave);
+  }
+
+  [data-revelar][data-visivel] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-revelar="foto"][data-visivel] > * {
+    clip-path: inset(0);
+  }
+
+  /* Entrada do topo da página */
+  .entrada {
+    animation: entrada 1s var(--ease-suave) var(--atraso, 0ms) both;
+  }
+
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
+  /* Aproximação lenta na foto do topo */
+  .aproximar {
+    animation: aproximar 16s ease-out both;
+  }
+
+  @keyframes aproximar {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}

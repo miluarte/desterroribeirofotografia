@@ -102,6 +102,16 @@
   text-transform: capitalize;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card__image {
+    transition: transform 1.2s var(--ease-suave);
+  }
+
+  .service-card:hover .service-card__image {
+    transform: scale(1.06);
+  }
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 1023px) {
   .services {

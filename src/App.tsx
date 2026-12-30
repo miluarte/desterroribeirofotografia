@@ -8,8 +8,11 @@ import Hero from "./components/Hero/Hero";
 import Services from "./components/Services/Services";
 import Testimonials from "./components/Testimonials/Testimonials";
 import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
+import { useRevelar } from "./lib/useRevelar";
 
 function App() {
+  useRevelar();
+
   return (
     <>
       <AnnouncementBar />

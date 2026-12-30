@@ -26,6 +26,25 @@
   opacity: 1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero__background-image {
+    transform: scale(1.08);
+    transition: opacity 1s ease-in-out, transform 8s ease-out;
+  }
+
+  .hero__background-image.is-active {
+    transform: scale(1);
+  }
+
+  .hero__title {
+    --atraso: 120ms;
+  }
+
+  .hero__tagline {
+    --atraso: 280ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__background-image {
     transition: none;

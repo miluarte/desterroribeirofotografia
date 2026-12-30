@@ -6,7 +6,7 @@ export default function About() {
       <div className="about__container">
 
         {/* Left — image collage */}
-        <div className="about__collage">
+        <div className="about__collage" data-revelar>
           <div className="about__img about__img--small" />
           <img
             src="/imagens/fotografa/fotografa-desterro-ribeiro-retrato-camera.webp"
@@ -21,7 +21,7 @@ export default function About() {
         </div>
 
         {/* Right — content card */}
-        <div className="about__card">
+        <div className="about__card" data-revelar>
           <div className="about__card-body">
 
             <div className="about__heading">
