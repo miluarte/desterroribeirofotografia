@@ -19,11 +19,8 @@ const NAVEGACAO_LINKS = [
 ];
 
 const CONTATO_LINKS = [
-  { label: "Portfólio", href: "/#portfolio" },
-  ...(DEPOIMENTOS.length > 0 ? [{ label: "Depoimentos", href: "/#depoimentos" }] : []),
-  { label: "Sobre a Fotógrafa", href: "/#sobre" },
-  { label: "Dúvidas frequentes", href: "/newborn/#duvidas" },
-  { label: "Agendar ensaio", href: linkWhatsApp() },
+  { label: "WhatsApp", href: linkWhatsApp() },
+  { label: "Instagram", href: "https://www.instagram.com/desterroribeiro/" },
 ];
 
 interface FooterMenuProps {
