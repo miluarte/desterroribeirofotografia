@@ -75,9 +75,9 @@ export default function Hero() {
           />
           <div className="hero__text-block">
             <h1 className="hero__title">
-              FOTOGRAFIA NEWBORN,<br />
-              GESTANTE E INFANTIL<br />
-              EM TERESINA E REGIÃO
+              Fotografia newborn,<br />
+              gestante e infantil<br />
+              em Teresina e região
             </h1>
             <p className="hero__tagline">com delicadeza, para guardar para sempre</p>
           </div>
